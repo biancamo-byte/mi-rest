@@ -1,0 +1,20 @@
+package com.bianca;
+
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.core.MediaType;
+
+@Path("/saludo")
+public class GreetingResource {
+
+    @GET
+    @Produces(MediaType.TEXT_PLAIN)
+    public String saludo(@QueryParam("name") String name) {
+        if (name == null || name.isBlank()) {
+            return "Hola pequeño ciudadano";
+        }
+        return "Hola " + name;
+    }
+}
