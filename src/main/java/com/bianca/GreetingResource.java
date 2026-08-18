@@ -13,7 +13,7 @@ public class GreetingResource {
     @Produces(MediaType.TEXT_PLAIN)
     public String saludo(@QueryParam("name") String name) {
         if (name == null || name.isBlank()) {
-            return "Hola pequeño ciudadano";
+            return "Hola ciudadano"; 
         }
         return "Hola " + name;
     }
